@@ -23,19 +23,26 @@ export function Sidebar() {
         >
             <div className="p-4 h-20 border-b flex items-center justify-s">
                 {!collapsed && (
-                    <div className="flex items-center gap-3 overflow-hidden px-1">
-                        <div className="h-14 flex items-center">
+                    <div className="flex items-center gap-1 overflow-hidden px-1">
+                        <div className="h-10 flex items-center">
                             <img
-                                src="/2.svg"
+                                src="logo.svg"
                                 alt="Brand Logo"
                                 className="h-full object-cover object-center"
                             />
                         </div>
-                        <div className="h-14 flex flex-col justify-center px-2">
-                            <h1 className="text-xl font-bold tracking-wider text-foreground">
-                                SHANKA
-                            </h1>
-                            <p className="text-[10px] text-muted-foreground -mt-1 hidden md:block">
+                        <div className="h-12 flex flex-col justify-center pt-2">
+                            <img
+                                src="text_dark.svg"
+                                alt="Shanka"
+                                className="block dark:hidden w-28"
+                            />
+                            <img
+                                src="text_light.svg"
+                                alt="Shanka"
+                                className="hidden dark:block w-28"
+                            />
+                            <p className="text-[10px] text-muted-foreground -mt-1 hidden md:block pl-0.5 pt-0.5">
                                 Admin Dashboard
                             </p>
                         </div>
@@ -93,24 +100,22 @@ export function Sidebar() {
                         {!collapsed && <span className="ml-2">Add Sale</span>}
                     </Button>
                 </Link>
-
-                <div className="mt-auto items-center justify-center pt-2 border-t">
-                    <Link to="/">
-                        <Button
-                            variant="ghost"
-                            className={cn(
-                                "w-full flex text-destructive hover:text-destructive hover:bg-destructive/10",
-                                collapsed
-                                    ? "px-2 justify-center items-center"
-                                    : "px-4 justify-start items-center"
-                            )}
-                        >
-                            <LogOut className="h-5 w-5" />
-                            {!collapsed && <span className="ml-2">Logout</span>}
-                        </Button>
-                    </Link>
-                </div>
             </nav>
+
+            <Link to="/">
+                <Button
+                    variant="ghost"
+                    className={cn(
+                        "w-full flex text-destructive hover:text-destructive hover:bg-destructive/10 dark:text-destructive dark:hover:text-destructive dark:hover:bg-red-900/60 dark:hover:text-white rounded-none border-t",
+                        collapsed
+                            ? "px-2 justify-center items-center"
+                            : "px-4 justify-start items-center"
+                    )}
+                >
+                    <LogOut className="h-5 w-5" />
+                    {!collapsed && <span className="ml-2 ">Logout</span>}
+                </Button>
+            </Link>
 
             <div className="p-4 border-t">
                 {!collapsed && (
