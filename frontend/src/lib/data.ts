@@ -25,37 +25,8 @@ export interface WeedDetectionData {
     countsByField: DetectionByField[];
 }
 
-export interface DetectionCountByClass {
-    class_name: string;
-    count: number;
-}
-
-export interface DetectionCountOverTime {
-    detection_date: string;
-    count: number;
-}
-
-export interface AvgConfidenceByClass {
-    class_name: string;
-    avg_confidence: number;
-}
-
-export interface DetectionByField {
-    field_name: string;
-    count: number;
-}
-
-export interface WeedDetectionData {
-    countsByClass: DetectionCountByClass[];
-    countsOverTime: DetectionCountOverTime[];
-    avgConfidenceByClass: AvgConfidenceByClass[];
-    countsByField: DetectionByField[];
-}
-
 const LAMBDA_API_URL =
     "https://gbflbolo20.execute-api.ap-southeast-2.amazonaws.com/main/detection_read";
-
-import { supabase } from "@/lib/supabase";
 
 export async function loadWeedDetectionData(): Promise<WeedDetectionData> {
     try {
