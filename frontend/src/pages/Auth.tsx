@@ -30,15 +30,22 @@ export default function Auth() {
 
             {/* Updated card for Light Background: Dark text, subtle border/shadow */}
 
-            <Card className="w-[40%] h-[80%] min-w-[600px] gap-10 justify-center flex flex-row items-center z-10 shadow-2xl animate-in fade-in zoom-in duration-500 bg-white/70 backdrop-blur-md border border-gray-200 dark:bg-slate-900/70 dark:border-slate-800">
+            <Card className="w-[50vw] h-[50vh] min-w-[600px] gap-10 justify-center flex flex-row items-center z-10 shadow-2xl animate-in fade-in zoom-in duration-500 bg-white/70 backdrop-blur-md border border-gray-200 dark:bg-slate-900/70 dark:border-slate-800">
                 <div className="flex flex-col items-center">
-                    <img className="w-[200px]" src="2.svg" alt="logo" />
+                    <img className="w-[160px]" src="logo.svg" alt="logo" />
                     <div className="flex flex-col items-center">
-                        <h1 className="text-5xl font-bold tracking-tight text-gray-900 dark:text-white">
-                            Shanka
-                        </h1>
-                        <p className="text-gray-500 dark:text-gray-400 text-sm">
-                            We love milking your wallet
+                        <img
+                            src="text_dark.svg"
+                            alt="Shanka"
+                            className="block dark:hidden"
+                        />
+                        <img
+                            src="text_light.svg"
+                            alt="Shanka"
+                            className="hidden dark:block"
+                        />
+                        <p className="text-gray-500 dark:text-gray-400 text-xs text-center">
+                            Nurturing Ideas, Fostering the Future
                         </p>
                     </div>
                 </div>
@@ -99,7 +106,7 @@ export default function Auth() {
                         </form>
                     </CardContent>
                     <CardFooter className="flex justify-center text-xs text-gray-400">
-                        <span>By Destura™</span>
+                        <span>Hawani Research & Development™</span>
                     </CardFooter>
                 </div>
             </Card>
