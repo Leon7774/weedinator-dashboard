@@ -23,52 +23,46 @@ const handler = async (event) => {
         "Access-Control-Allow-Methods": "OPTIONS,GET",
     };
 
-    const view = event.queryStringParameters?.view;
-
     try {
-        console.log(`Fetch request for view: ${view}`);
-        let result = { data: null, error: null };
+        console.log("Fetching weed detection data...");
 
-        // Extract filters
-        const { startDate, endDate, country } =
-            event.queryStringParameters || {};
+        const [
+            { data: countsByClass, error: errorClass },
+            { data: countsOverTime, error: errorTime },
+            { data: avgConfidenceByClass, error: errorConf },
+            { data: countsByField, error: errorField },
+        ] = await Promise.all([
+            supabase.rpc("get_detection_counts_by_class"),
+            supabase.rpc("get_detection_counts_over_time"),
+            supabase.rpc("get_average_confidence_by_class"),
+            supabase.rpc("get_detections_by_field"),
+        ]);
 
-        console.log(`Calling RPC get_dashboard_stats with:`, {
-            filter_start_date: startDate,
-            filter_end_date: endDate,
-            filter_country: country,
-        });
+        if (errorClass) throw errorClass;
+        if (errorTime) throw errorTime;
+        if (errorConf) throw errorConf;
+        if (errorField) throw errorField;
 
-        // Call proper RPC function based on user request?
-        // Actually, the new plan is to standardise on ONE rpc call for the dashboard.
-        // It returns everything.
-
-        result = await supabase.rpc("get_dashboard_stats", {
-            filter_start_date: startDate || null,
-            filter_end_date: endDate || null,
-            filter_country: country || null,
-        });
-
-        if (result.error) {
-            console.error("Supabase error:", result.error);
-            return {
-                statusCode: 500,
-                headers,
-                body: JSON.stringify({ error: result.error.message }),
-            };
-        }
+        const responseData = {
+            countsByClass: countsByClass || [],
+            countsOverTime: countsOverTime || [],
+            avgConfidenceByClass: avgConfidenceByClass || [],
+            countsByField: countsByField || [],
+        };
 
         return {
             statusCode: 200,
             headers,
-            body: JSON.stringify(result.data),
+            body: JSON.stringify(responseData),
         };
     } catch (err) {
         console.error("Handler error:", err);
         return {
             statusCode: 500,
             headers,
-            body: JSON.stringify({ error: "Internal Server Error" }),
+            body: JSON.stringify({
+                error: err.message || "Internal Server Error",
+            }),
         };
     }
 };
