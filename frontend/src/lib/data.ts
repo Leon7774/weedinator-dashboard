@@ -1,21 +1,25 @@
 export interface DetectionCountByClass {
     class_name: string;
     count: number;
+    [key: string]: string | number;
 }
 
 export interface DetectionCountOverTime {
     detection_date: string;
     count: number;
+    [key: string]: string | number;
 }
 
 export interface AvgConfidenceByClass {
     class_name: string;
     avg_confidence: number;
+    [key: string]: string | number;
 }
 
 export interface DetectionByField {
     field_name: string;
     count: number;
+    [key: string]: string | number;
 }
 
 export interface WeedDetectionData {
