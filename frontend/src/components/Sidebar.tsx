@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import {
     LayoutDashboard,
     PlusCircle,
+    Map as MapIcon,
     ChevronLeft,
     ChevronRight,
     LogOut,
@@ -17,13 +18,19 @@ export function Sidebar() {
     return (
         <div
             className={cn(
-                "min-h-screen bg-card border-r transition-all duration-300 flex flex-col",
+                "min-h-screen bg-card border-r flex flex-col",
                 collapsed ? "w-16" : "w-64"
             )}
         >
-            <div className="p-4 h-20 border-b flex items-center justify-s">
+            <div
+                className={`h-20 border-b flex items-center ${
+                    collapsed ? "" : "pl-4"
+                }`}
+            >
                 {!collapsed && (
-                    <div className="flex items-center gap-1 overflow-hidden px-1">
+                    <div
+                        className={`flex items-center gap-1 overflow-hidden px-1`}
+                    >
                         <div className="h-10 flex items-center">
                             <img
                                 src="logo.svg"
@@ -52,7 +59,9 @@ export function Sidebar() {
                     variant="ghost"
                     size="icon"
                     onClick={() => setCollapsed(!collapsed)}
-                    className="ml-auto"
+                    className={`ml-auto w-12 items-center h-full justify-center flex rounded-none ${
+                        collapsed ? "w-full" : ""
+                    }`}
                 >
                     {collapsed ? (
                         <ChevronRight className="h-4 w-4" />
@@ -82,10 +91,10 @@ export function Sidebar() {
                     </Button>
                 </Link>
 
-                <Link to="/add-sale">
+                <Link to="/field-details">
                     <Button
                         variant={
-                            location.pathname === "/add-sale"
+                            location.pathname === "/field-details"
                                 ? "secondary"
                                 : "ghost"
                         }
@@ -96,8 +105,10 @@ export function Sidebar() {
                                 : "px-4 justify-start items-center"
                         )}
                     >
-                        <PlusCircle className="h-5 w-5" />
-                        {!collapsed && <span className="ml-2">Add Sale</span>}
+                        <MapIcon className="h-5 w-5" />
+                        {!collapsed && (
+                            <span className="ml-2">Field Details</span>
+                        )}
                     </Button>
                 </Link>
             </nav>

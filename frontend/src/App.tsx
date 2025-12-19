@@ -1,7 +1,8 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Auth from "./pages/Auth";
 import Dashboard from "./pages/Dashboard";
-import AddSale from "./pages/AddSale";
+import FieldDetails from "./pages/FieldDetails";
+
 import Layout from "./components/Layout";
 import { ThemeToggle } from "./components/ThemeToggle";
 
@@ -12,7 +13,7 @@ function App() {
                 <Route path="/" element={<Auth />} />
                 <Route element={<Layout />}>
                     <Route path="/dashboard" element={<Dashboard />} />
-                    <Route path="/add-sale" element={<AddSale />} />
+                    <Route path="/field-details" element={<FieldDetails />} />
                 </Route>
             </Routes>
             <ThemeToggle />
